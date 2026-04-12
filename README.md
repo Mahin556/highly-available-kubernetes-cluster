@@ -147,41 +147,41 @@ This comprehensive guide provides a complete Vagrant-based Kubernetes lab enviro
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                              Certificate Infrastructure                                    │
+│                              Certificate Infrastructure                                 │
 ├─────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                           │
-│                         ┌─────────────────────────────┐                                   │
-│                         │     etcd CA (ca.pem)        │                                   │
-│                         │     Private: ca-key.pem     │                                   │
-│                         └──────────────┬──────────────┘                                   │
-│                                        │                                                  │
-│              ┌─────────────────────────┼─────────────────────────┐                        │
-│              │                         │                         │                        │
-│              ▼                         ▼                         ▼                        │
-│   ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐            │
-│   │   etcd Server Cert  │   │   etcd Server Cert  │   │   etcd Server Cert  │            │
-│   │   (etcd.pem)        │   │   (etcd.pem)        │   │   (etcd.pem)        │            │
-│   │   Key: etcd-key.pem │   │   Key: etcd-key.pem │   │   Key: etcd-key.pem │            │
-│   │                     │   │                     │   │                     │            │
-│   │   Used by: etcd-1   │   │   Used by: etcd-2   │   │   Used by: etcd-3   │            │
-│   │   For: Server/Peer  │   │   For: Server/Peer  │   │   For: Server/Peer  │            │
-│   └─────────────────────┘   └─────────────────────┘   └─────────────────────┘            │
-│                                                                                           │
-│              ┌─────────────────────────────────────────────────────────┐                  │
-│              │                                                         │                  │
-│              ▼                                                         │                  │
-│   ┌─────────────────────────────────────────────────────────┐          │                  │
-│   │         API Server Client Certificate                    │          │                  │
-│   │         (apiserver-etcd-client.pem)                      │          │                  │
-│   │         Key: apiserver-etcd-client-key.pem               │          │                  │
-│   │                                                          │          │                  │
-│   │         Used by: kube-apiserver on masterone             │          │                  │
-│   │         For: Client authentication to etcd               │          │                  │
-│   └─────────────────────────────────────────────────────────┘          │                  │
-│                                                                          │                  │
-│   Note: Same etcd.pem and key used on all etcd nodes for simplicity      │                  │
-│         (acceptable for lab environments)                                │                  │
-└─────────────────────────────────────────────────────────────────────────┘
+│                                                                                         │
+│                         ┌─────────────────────────────┐                                 │
+│                         │     etcd CA (ca.pem)        │                                 │
+│                         │     Private: ca-key.pem     │                                 │
+│                         └──────────────┬──────────────┘                                 │
+│                                        │                                                │
+│              ┌─────────────────────────┼─────────────────────────┐                      │
+│              │                         │                         │                      │
+│              ▼                         ▼                         ▼                      │
+│   ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐           │
+│   │   etcd Server Cert  │   │   etcd Server Cert  │   │   etcd Server Cert  │           │
+│   │   (etcd.pem)        │   │   (etcd.pem)        │   │   (etcd.pem)        │           │
+│   │   Key: etcd-key.pem │   │   Key: etcd-key.pem │   │   Key: etcd-key.pem │           │
+│   │                     │   │                     │   │                     │           │
+│   │   Used by: etcd-1   │   │   Used by: etcd-2   │   │   Used by: etcd-3   │           │
+│   │   For: Server/Peer  │   │   For: Server/Peer  │   │   For: Server/Peer  │           │
+│   └─────────────────────┘   └─────────────────────┘   └─────────────────────┘           │
+│                                                                                         │
+│              ┌──────────────────────────────────────────────────────────┐               │
+│              │                                                          │               │
+│              ▼                                                          │               │
+│   ┌─────────────────────────────────────────────────────────┐           │               │
+│   │         API Server Client Certificate                    │          │               │
+│   │         (apiserver-etcd-client.pem)                      │          │               │
+│   │         Key: apiserver-etcd-client-key.pem               │          │               │
+│   │                                                          │          │               │
+│   │         Used by: kube-apiserver on masterone             │          │               │
+│   │         For: Client authentication to etcd               │          │               │
+│   └─────────────────────────────────────────────────────────┘           │               │
+│                                                                         │               │
+│   Note: Same etcd.pem and key used on all etcd nodes for simplicity     │               │
+│         (acceptable for lab environments)                               │               │
+└─────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
