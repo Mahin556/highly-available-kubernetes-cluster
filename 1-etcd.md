@@ -46,20 +46,20 @@ A single etcd node represents a **Single Point of Failure (SPOF)**. If that node
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    Raft Consensus Overview                    │
+│                    Raft Consensus Overview                  │
 ├─────────────────────────────────────────────────────────────┤
-│                                                               │
+│                                                             │
 │   ┌─────────┐      ┌─────────┐      ┌─────────┐             │
 │   │ Leader  │◄────►│Follower │◄────►│Follower │             │
 │   │ (Node1) │      │ (Node2) │      │ (Node3) │             │
 │   └────┬────┘      └─────────┘      └─────────┘             │
-│        │                                                      │
-│        │ Writes go through Leader                            │
-│        ▼                                                      │
-│   ┌─────────────────────────────────────────┐                │
-│   │         Quorum = (N/2) + 1               │                │
-│   │         For 3 nodes: 2 nodes needed      │                │
-│   └─────────────────────────────────────────┘                │
+│        │                                                    │
+│        │ Writes go through Leader                           │
+│        ▼                                                    │
+│   ┌─────────────────────────────────────────┐               │
+│   │         Quorum = (N/2) + 1               │              │
+│   │         For 3 nodes: 2 nodes needed      │              │
+│   └─────────────────────────────────────────┘               │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -77,19 +77,19 @@ A single etcd node represents a **Single Point of Failure (SPOF)**. If that node
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                    etcd Port Requirements                      │
+│                    etcd Port Requirements                    │
 ├──────────────────────────────────────────────────────────────┤
-│                                                                │
-│   Port 2379 ──────────────────────────────────────────────┐   │
-│   │ Client Communication (API Server, etcdctl)             │   │
-│   │ Protocol: HTTPS (with TLS)                             │   │
-│   └────────────────────────────────────────────────────────┘   │
-│                                                                │
-│   Port 2380 ──────────────────────────────────────────────┐   │
-│   │ Peer Communication (between etcd members)              │   │
-│   │ Protocol: HTTPS (with TLS)                             │   │
-│   │ Used for: Raft messages, snapshots, leader election    │   │
-│   └────────────────────────────────────────────────────────┘   │
+│                                                              │
+│   Port 2379 ──────────────────────────────────────────────┐  │
+│   │ Client Communication (API Server, etcdctl)            │  │
+│   │ Protocol: HTTPS (with TLS)                            │  │
+│   └───────────────────────────────────────────────────────┘  │
+│                                                              │
+│   Port 2380 ──────────────────────────────────────────────┐  │
+│   │ Peer Communication (between etcd members)             │  │
+│   │ Protocol: HTTPS (with TLS)                            │  │
+│   │ Used for: Raft messages, snapshots, leader election   │  │
+│   └───────────────────────────────────────────────────────┘  │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -97,30 +97,30 @@ A single etcd node represents a **Single Point of Failure (SPOF)**. If that node
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    3-Node etcd Cluster                           │
+│                    3-Node etcd Cluster                          │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   ┌──────────────────┐                                          │
 │   │  Kubernetes       │                                         │
 │   │  API Server       │                                         │
 │   │  (Master Node)    │                                         │
 │   └────────┬─────────┘                                          │
-│            │                                                     │
-│            │ Client Certificates                                 │
-│            ▼                                                     │
+│            │                                                    │
+│            │ Client Certificates                                │
+│            ▼                                                    │
 │   ┌────────────────────────────────────────────────┐            │
-│   │              Load Balancer (Optional)           │            │
+│   │              Load Balancer (Optional)           │           │
 │   └────────┬───────────────┬───────────────┬───────┘            │
-│            │               │               │                     │
-│            ▼               ▼               ▼                     │
-│   ┌────────────┐    ┌────────────┐    ┌────────────┐           │
-│   │  ETCD-1    │◄──►│  ETCD-2    │◄──►│  ETCD-3    │           │
-│   │  Leader    │    │  Follower  │    │  Follower  │           │
-│   │  .61       │    │  .62       │    │  .63       │           │
-│   └────────────┘    └────────────┘    └────────────┘           │
-│         ▲                  ▲                  ▲                  │
-│         └──────────────────┴──────────────────┘                  │
-│                   Peer Communication (2380)                      │
+│            │               │               │                    │
+│            ▼               ▼               ▼                    │
+│   ┌────────────┐    ┌────────────┐    ┌────────────┐            │
+│   │  ETCD-1    │◄──►│  ETCD-2    │◄──►│  ETCD-3    │            │
+│   │  Leader    │    │  Follower  │    │  Follower  │            │
+│   │  .61       │    │  .62       │    │  .63       │            │
+│   └────────────┘    └────────────┘    └────────────┘            │
+│         ▲                  ▲                  ▲                 │
+│         └──────────────────┴──────────────────┘                 │
+│                   Peer Communication (2380)                     │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -166,29 +166,29 @@ ufw allow 22/tcp    # SSH
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Certificate Hierarchy                          │
+│                    Certificate Hierarchy                        │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │                    ┌─────────────────┐                          │
 │                    │  Certificate    │                          │
 │                    │  Authority (CA) │                          │
 │                    │  ca.pem         │                          │
 │                    │  ca-key.pem     │                          │
 │                    └────────┬────────┘                          │
-│                             │                                    │
+│                             │                                   │
 │           ┌─────────────────┼─────────────────┐                 │
-│           │                 │                 │                  │
-│           ▼                 ▼                 ▼                  │
-│   ┌──────────────┐  ┌──────────────┐  ┌──────────────┐        │
-│   │ Server Certs │  │ Client Certs │  │  Peer Certs  │        │
-│   │ etcd.pem     │  │ apiserver-   │  │ etcd.pem     │        │
-│   │ etcd-key.pem │  │ etcd-client  │  │ etcd-key.pem │        │
-│   │              │  │ .pem         │  │              │        │
-│   └──────────────┘  └──────────────┘  └──────────────┘        │
-│         │                  │                  │                  │
-│         ▼                  ▼                  ▼                  │
+│           │                 │                 │                 │
+│           ▼                 ▼                 ▼                 │
+│   ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
+│   │ Server Certs │  │ Client Certs │  │  Peer Certs  │          │
+│   │ etcd.pem     │  │ apiserver-   │  │ etcd.pem     │          │
+│   │ etcd-key.pem │  │ etcd-client  │  │ etcd-key.pem │          │
+│   │              │  │ .pem         │  │              │          │
+│   └──────────────┘  └──────────────┘  └──────────────┘          │
+│         │                  │                  │                 │
+│         ▼                  ▼                  ▼                 │
 │   Client->Server     API Server->etcd    etcd<->etcd            │
-│   Communication      Communication       Communication           │
+│   Communication      Communication       Communication          │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -762,38 +762,38 @@ updated-value
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Raft State Machine                             │
+│                    Raft State Machine                           │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   Node States:                                                   │
+│                                                                 │
+│   Node States:                                                  │
 │   ┌─────────┐    ┌─────────┐    ┌─────────┐                     │
 │   │ Leader  │◄──►│Follower │◄──►│Candidate│                     │
 │   └─────────┘    └─────────┘    └─────────┘                     │
-│                                                                  │
-│   Leader Election Process:                                       │
-│   1. No heartbeat received → Become Candidate                    │
-│   2. Increment term, vote for self                               │
-│   3. Request votes from others                                   │
-│   4. Majority votes received → Become Leader                     │
-│   5. Send heartbeats to maintain leadership                      │
-│                                                                  │
-│   Write Process:                                                 │
-│   Client ──Write──► Leader                                       │
-│                     │                                            │
-│                     ▼                                            │
-│            Append to local log                                   │
-│                     │                                            │
-│                     ▼                                            │
-│         Send AppendEntries to followers                          │
-│                     │                                            │
-│                     ▼                                            │
-│         Wait for quorum acknowledgment                           │
-│                     │                                            │
-│                     ▼                                            │
-│         Commit and apply to state machine                        │
-│                     │                                            │
-│                     ▼                                            │
-│         Respond to client                                        │
+│                                                                 │
+│   Leader Election Process:                                      │
+│   1. No heartbeat received → Become Candidate                   │
+│   2. Increment term, vote for self                              │
+│   3. Request votes from others                                  │
+│   4. Majority votes received → Become Leader                    │
+│   5. Send heartbeats to maintain leadership                     │
+│                                                                 │
+│   Write Process:                                                │
+│   Client ──Write──► Leader                                      │
+│                     │                                           │
+│                     ▼                                           │
+│            Append to local log                                  │
+│                     │                                           │
+│                     ▼                                           │
+│         Send AppendEntries to followers                         │
+│                     │                                           │
+│                     ▼                                           │
+│         Wait for quorum acknowledgment                          │
+│                     │                                           │
+│                     ▼                                           │
+│         Commit and apply to state machine                       │
+│                     │                                           │
+│                     ▼                                           │
+│         Respond to client                                       │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
