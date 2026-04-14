@@ -16,40 +16,40 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                    PHASE 2: MULTI-MASTER CERTIFICATE ARCHITECTURE                          │
+│                    PHASE 2: MULTI-MASTER CERTIFICATE ARCHITECTURE                       │
 ├─────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                           │
-│                         ┌─────────────────────────────┐                                   │
-│                         │     Root Certificate         │                                   │
-│                         │      Authority (CA)          │                                   │
-│                         │                             │                                   │
-│                         │  ca.pem (Public)            │                                   │
-│                         │  ca-key.pem (Private)       │                                   │
-│                         └──────────────┬──────────────┘                                   │
-│                                        │                                                  │
-│         ┌──────────────────────────────┼──────────────────────────────┐                   │
-│         │                              │                              │                   │
-│         ▼                              ▼                              ▼                   │
-│  ┌─────────────────┐          ┌─────────────────┐          ┌─────────────────┐           │
-│  │  etcdone Cert   │          │  etcdtwo Cert   │          │ etcdthree Cert  │           │
-│  │                 │          │                 │          │                 │           │
-│  │ etcdone.pem     │          │ etcdtwo.pem     │          │ etcdthree.pem   │           │
-│  │ etcdone-key.pem │          │ etcdtwo-key.pem │          │ etcdthree-key.pem│          │
-│  └─────────────────┘          └─────────────────┘          └─────────────────┘           │
-│                                                                                           │
-│         ┌──────────────────────────────────────────────────────────────────────┐          │
-│         │                                                                      │          │
-│         ▼                                                                      │          │
-│  ┌─────────────────────────────────────────────────────────────────────────┐   │          │
-│  │                    API Server Client Certificate                          │   │          │
-│  │                    (Distributed to ALL control planes)                     │   │          │
-│  │                                                                           │   │          │
-│  │  apiserver-etcd-client.pem                                               │   │          │
-│  │  apiserver-etcd-client-key.pem                                           │   │          │
-│  │                                                                           │   │          │
-│  │  Used by: masterone, mastertwo, masterthree                              │   │          │
-│  │  For: Client authentication to etcd cluster                               │   │          │
-│  └─────────────────────────────────────────────────────────────────────────┘   │          │
+│                                                                                         │
+│                         ┌─────────────────────────────┐                                 │
+│                         │     Root Certificate         │                                │
+│                         │      Authority (CA)          │                                │
+│                         │                             │                                 │
+│                         │  ca.pem (Public)            │                                 │
+│                         │  ca-key.pem (Private)       │                                 │
+│                         └──────────────┬──────────────┘                                 │
+│                                        │                                                │
+│         ┌──────────────────────────────┼──────────────────────────────┐                 │
+│         │                              │                              │                 │
+│         ▼                              ▼                              ▼                 │
+│  ┌─────────────────┐          ┌─────────────────┐          ┌──────────────────┐         │
+│  │  etcdone Cert   │          │  etcdtwo Cert   │          │ etcdthree Cert   │         │
+│  │                 │          │                 │          │                  │         │
+│  │ etcdone.pem     │          │ etcdtwo.pem     │          │ etcdthree.pem    │         │
+│  │ etcdone-key.pem │          │ etcdtwo-key.pem │          │ etcdthree-key.pem│         │
+│  └─────────────────┘          └─────────────────┘          └──────────────────┘         │
+│                                                                                         │
+│         ┌──────────────────────────────────────────────────────────────────────┐        │
+│         │                                                                      │        │
+│         ▼                                                                      │        │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │        │
+│  │                    API Server Client Certificate                        │   │        │
+│  │                    (Distributed to ALL control planes)                  │   │        │
+│  │                                                                         │   │        │
+│  │  apiserver-etcd-client.pem                                              │   │        │
+│  │  apiserver-etcd-client-key.pem                                          │   │        │
+│  │                                                                         │   │        │
+│  │  Used by: masterone, mastertwo, masterthree                             │   │        │
+│  │  For: Client authentication to etcd cluster                             │   │        │
+│  └─────────────────────────────────────────────────────────────────────────┘   │        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
