@@ -15,7 +15,7 @@ This guide covers the `/etc/hosts` configuration for the expanded multi-master K
 
 ---
 
-## Architecture Overview {#architecture-overview}
+## Architecture Overview
 
 ### Multi-Master with Load Balancer
 
@@ -122,7 +122,7 @@ This guide covers the `/etc/hosts` configuration for the expanded multi-master K
 
 ---
 
-## Hosts Configuration Script {#hosts-configuration}
+## Hosts Configuration Script
 
 ### Step 1: Install sshpass
 
@@ -193,7 +193,7 @@ Configuring /etc/hosts on 192.168.29.82...
 
 ---
 
-## Verification {#verification}
+## Verification
 
 ### On Any Node
 

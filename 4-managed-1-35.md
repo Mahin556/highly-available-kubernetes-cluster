@@ -19,9 +19,9 @@ This guide covers the initialization of the first control plane node and joining
 
 ---
 
-## Architecture Overview {#architecture-overview}
+## Architecture Overview
 
-### Phase 3 Complete Architecture
+### Complete Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────┐
@@ -79,7 +79,7 @@ This guide covers the initialization of the first control plane node and joining
 
 ---
 
-## Node Preparation {#node-preparation}
+## Node Preparation
 
 Run these commands on **ALL control plane nodes** (masterone, mastertwo, masterthree).
 
@@ -159,7 +159,7 @@ kubectl version --client
 
 ---
 
-## First Control Plane Initialization {#first-control-plane}
+## First Control Plane Initialization
 
 Run these commands on **masterone** (192.168.29.51) only.
 
@@ -266,7 +266,7 @@ kubeadm join 192.168.29.100:6443 --token 3dd75m.357oardeo93jsmp6 \
 
 ---
 
-## Understanding the Configuration {#understanding-configuration}
+## Understanding the Configuration
 
 ### Certificate SANs Verification
 
@@ -353,7 +353,7 @@ This node has joined the cluster and a new control plane instance was created:
 
 ---
 
-## kubectl Configuration {#kubectl-configuration}
+## kubectl Configuration
 
 Run on **each control plane node**:
 
@@ -379,7 +379,7 @@ masterthree    NotReady   control-plane   30s   v1.35.0
 
 ---
 
-## CNI Installation {#cni-installation}
+## CNI Installation
 
 Run on **masterone**:
 
@@ -404,7 +404,7 @@ masterthree    Ready    control-plane   3m    v1.35.0
 
 ---
 
-## Verification {#verification}
+## Verification
 
 ### Check Cluster Info
 
@@ -456,7 +456,7 @@ curl -k https://192.168.29.100:6443/livez
 
 ---
 
-## Worker Node Joining {#worker-node-joining}
+## Worker Node Joining
 
 ### Generate Worker Join Command (if needed)
 

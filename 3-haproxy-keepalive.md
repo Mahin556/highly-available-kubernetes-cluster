@@ -19,7 +19,7 @@ This guide covers the configuration of two HAProxy load balancers with Keepalive
 
 ---
 
-## Architecture Overview {#architecture-overview}
+## Architecture Overview
 
 ### Dual Load Balancer with Keepalived VIP
 
@@ -91,7 +91,7 @@ This guide covers the configuration of two HAProxy load balancers with Keepalive
 
 ---
 
-## Prerequisites {#prerequisites}
+## Prerequisites
 
 ### Node Information
 
@@ -111,7 +111,7 @@ This guide covers the configuration of two HAProxy load balancers with Keepalive
 
 ---
 
-## Package Installation {#package-installation}
+## Package Installation
 
 Run on **BOTH lbone and lbtwo**:
 
@@ -137,7 +137,7 @@ keepalived --version
 
 ---
 
-## Health Check Script {#health-check-script}
+## Health Check Script
 
 This script runs on **BOTH LB nodes** to verify HAProxy and VIP health.
 
@@ -213,7 +213,7 @@ chmod +x /etc/keepalived/check_apiserver.sh
 
 ---
 
-## Keepalived Configuration {#keepalived-configuration}
+## Keepalived Configuration
 
 ### On LB1 (PRIMARY - lbone)
 
@@ -311,7 +311,7 @@ EOF
 
 ---
 
-## HAProxy Configuration {#haproxy-configuration}
+## HAProxy Configuration
 
 Run on **BOTH lbone and lbtwo**:
 
@@ -430,7 +430,7 @@ EOF
 
 ---
 
-## Service Management {#service-management}
+## Service Management
 
 Run on **BOTH lbone and lbtwo**:
 
@@ -487,7 +487,7 @@ inet 172.16.16.100/32 scope global eth1
 
 ---
 
-## Verification and Testing {#verification-and-testing}
+## Verification and Testing
 
 ### Complete Verification Checklist
 
@@ -529,7 +529,7 @@ journalctl -u haproxy -f --lines=20
 
 ---
 
-## Failover Testing {#failover-testing}
+## Failover Testing
 
 ### Test Scenario 1: Manual Failover
 

@@ -10,7 +10,7 @@
 
 ---
 
-## Certificate Architecture for Multi-Master {#certificate-architecture}
+## Certificate Architecture for Multi-Master
 
 ### PKI Hierarchy
 
@@ -55,7 +55,7 @@
 
 ---
 
-## Prerequisites {#prerequisites}
+## Prerequisites
 
 ### Local Workstation Requirements
 
@@ -78,7 +78,7 @@
 
 ---
 
-## Certificate Generation {#certificate-generation}
+## Certificate Generation
 
 ### Step 1: Install CFSSL Tools
 
@@ -346,7 +346,7 @@ apiserver-etcd-client-key.pem  # Client private key (distribute to ALL masters)
 
 ---
 
-## 4. Certificate Distribution {#certificate-distribution}
+## Certificate Distribution
 
 ### Step 1: Install sshpass
 
@@ -442,7 +442,7 @@ apt install -y sshpass
 
 ---
 
-## 5. etcd Cluster Setup {#etcd-cluster-setup}
+## etcd Cluster Setup
 
 The etcd cluster setup remains the same as Phase 1. Run these commands on each etcd node.
 
@@ -613,7 +613,7 @@ EOF
 
 ---
 
-## 6. Verification {#verification}
+## Verification
 
 ### On All etcd Nodes
 

@@ -18,7 +18,7 @@ This guide covers the setup and configuration of worker nodes to join the fully 
 
 ---
 
-## Worker Node Architecture {#worker-architecture}
+## Worker Node Architecture
 
 ### Worker Node in Full HA Setup
 
@@ -145,7 +145,7 @@ This guide covers the setup and configuration of worker nodes to join the fully 
 
 ---
 
-## Prerequisites {#prerequisites}
+## Prerequisites
 
 ### Worker Node Information
 
@@ -166,7 +166,7 @@ This guide covers the setup and configuration of worker nodes to join the fully 
 
 ---
 
-## Node Preparation {#node-preparation}
+## Node Preparation
 
 Run these commands on **workerone** (and any additional worker nodes).
 
@@ -220,7 +220,7 @@ sysctl net.ipv4.ip_forward
 
 ---
 
-## Container Runtime Setup {#container-runtime}
+## Container Runtime
 
 ### Step 1: Set Version Variables
 
@@ -276,7 +276,7 @@ sudo crictl version
 
 ---
 
-## Kubernetes Installation Verification {#kubernetes-installation}
+## Kubernetes Installation Verification
 
 ### Verify Components
 
@@ -298,7 +298,7 @@ sudo systemctl enable kubelet.service
 
 ---
 
-## Joining the HA Cluster {#joining-ha-cluster}
+## Joining HA Cluster
 
 ### ⚠️ CRITICAL: Use the VIP for Join Command
 
@@ -349,7 +349,7 @@ sudo cat /var/lib/kubelet/config.yaml | grep server
 
 ---
 
-## Verification {#verification}
+## Verification
 
 ### On Control Plane Node
 
