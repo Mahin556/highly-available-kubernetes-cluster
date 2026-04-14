@@ -1,18 +1,3 @@
-```bash
-apt install -y sshpass
-
-PASSWORD="root"
-
-HOSTS_CONTENT=$(cat <<EOF
-
-EOF
-)
-
-for node in 192.168.29.51 192.168.29.52 192.168.29.53 192.168.29.61 192.168.29.62 192.168.29.63 192.168.29.71 192.168.29.81 192.168.29.82; do
-  sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no root@$node "echo \"$HOSTS_CONTENT\" >> /etc/hosts"
-done
-```
-
 # Multi-Master Kubernetes Cluster - Hosts Configuration
 
 ## Full HA Control Plane with Load Balancer
