@@ -1,4 +1,4 @@
-# Phase 2: Worker Node Setup for Multi-Master Cluster
+# Worker Node Setup for Multi-Master Cluster
 
 ## Complete Worker Node Configuration Guide
 
