@@ -12,10 +12,12 @@ This guide covers the `/etc/hosts` configuration for the expanded multi-master K
 3. [Hosts Configuration Script](#hosts-configuration)
 4. [Verification](#verification)
 5. [Network Communication Flow](#network-flow)
+6. [Troubleshooting](#troubleshooting)
+7. [Idempotent Version](#idempotent-version-prevents-duplicate-entries)
 
 ---
 
-## Architecture Overview {#architecture-overview}
+## Architecture Overview
 
 ### Multi-Master with Load Balancer
 
@@ -70,7 +72,7 @@ This guide covers the `/etc/hosts` configuration for the expanded multi-master K
 
 ---
 
-## Node Inventory {#node-inventory}
+## Node Inventory
 
 ### Complete Cluster Node List
 
@@ -96,7 +98,7 @@ This guide covers the `/etc/hosts` configuration for the expanded multi-master K
 
 ---
 
-## Hosts Configuration Script {#hosts-configuration}
+## Hosts Configuration Script
 
 ### Step 1: Install sshpass
 
@@ -164,7 +166,7 @@ Configuring /etc/hosts on 192.168.29.81...
 
 ---
 
-## Verification {#verification}
+## Verification
 
 ### On Any Node
 

@@ -9,16 +9,18 @@ This guide covers the initialization of the first control plane node and joining
 ## Table of Contents
 1. [Multi-Master Architecture](#multi-master-architecture)
 2. [Node Preparation](#node-preparation)
-3. [First Control Plane Initialization](#first-control-plane)
+3. [First Control Plane Initialization](#first-control-plane-initialization)
 4. [kubectl Configuration](#kubectl-configuration)
 5. [CNI Installation](#cni-installation)
-6. [Joining Additional Control Planes](#joining-control-planes)
+6. [Joining Additional Control Planes](#joining-additional-control-planes)
 7. [Verification](#verification)
-8. [Understanding the Output](#understanding-output)
+8. [Understanding the Output](#understanding-the-output)
+9. [Reset Procedures](#reset-procedures-if-needed)
+10. [Troubleshooting](#troubleshooting)
 
 ---
 
-## Multi-Master Architecture {#multi-master-architecture}
+## Multi-Master Architecture
 
 ### Complete Architecture
 
@@ -83,7 +85,7 @@ This guide covers the initialization of the first control plane node and joining
 
 ---
 
-## Node Preparation {#node-preparation}
+## Node Preparation
 
 Run these commands on **ALL control plane nodes** (masterone, mastertwo, masterthree).
 
@@ -163,7 +165,7 @@ kubectl version --client
 
 ---
 
-## First Control Plane Initialization {#first-control-plane}
+## First Control Plane Initialization
 
 Run these commands on **masterone** (192.168.29.51) only.
 
@@ -300,7 +302,7 @@ and IPs [10.96.0.1 192.168.29.51 192.168.29.81 127.0.0.1]
 
 ---
 
-## kubectl Configuration {#kubectl-configuration}
+## kubectl Configuration
 
 Run on **masterone** (and optionally on other control planes):
 
@@ -330,7 +332,7 @@ masterone    NotReady   control-plane   2m    v1.35.0
 
 ---
 
-## CNI Installation (Calico) {#cni-installation}
+## CNI Installation
 
 Run on **masterone**:
 
@@ -353,7 +355,7 @@ masterone    Ready    control-plane   5m    v1.35.0
 
 ---
 
-## Joining Additional Control Planes {#joining-control-planes}
+## Joining Additional Control Planes
 
 ### Step 1: Generate Join Commands (if needed)
 
@@ -405,7 +407,7 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 ---
 
-## Verification {#verification}
+## Verification
 
 ### Check All Control Plane Nodes
 
@@ -489,7 +491,7 @@ etcdctl --endpoints=$ENDPOINTS get / --prefix --keys-only
 
 ---
 
-## Understanding the Output {#understanding-output}
+## Understanding the Output
 
 ### Control Plane Join Process
 

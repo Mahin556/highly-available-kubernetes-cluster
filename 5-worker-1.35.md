@@ -7,18 +7,20 @@ This guide covers the setup and configuration of worker nodes to join the multi-
 ---
 
 ## Table of Contents
-1. [Worker Node Architecture](#worker-architecture)
+1. [Worker Node Architecture](#worker-node-architecture)
 2. [Prerequisites](#prerequisites)
 3. [Node Preparation](#node-preparation)
-4. [Container Runtime Setup](#container-runtime)
-5. [Kubernetes Installation](#kubernetes-installation)
-6. [Joining the HA Cluster](#joining-ha-cluster)
+4. [Container Runtime Setup](#container-runtime-setup)
+5. [Kubernetes Installation](#kubernetes-installation-verification)
+6. [Joining the HA Cluster](#joining-the-ha-cluster)
 7. [Verification](#verification)
-8. [Understanding Load Balancer Benefits](#lb-benefits)
+8. [Understanding Load Balancer Benefits](#understanding-load-balancer-benefits)
+9. [Troubleshooting](#troubleshooting)
+10. [Complete Cluster Status](#complete-cluster-status)
 
 ---
 
-## Worker Node Architecture {#worker-architecture}
+## Worker Node Architecture
 
 ### Worker Node in Multi-Master Setup
 
@@ -94,7 +96,7 @@ This guide covers the setup and configuration of worker nodes to join the multi-
 
 ---
 
-## Prerequisites {#prerequisites}
+## Prerequisites
 
 ### Worker Node Information
 
@@ -115,7 +117,7 @@ This guide covers the setup and configuration of worker nodes to join the multi-
 
 ---
 
-## Node Preparation {#node-preparation}
+## Node Preparation
 
 Run these commands on **workerone** (and any additional worker nodes).
 
@@ -169,7 +171,7 @@ sysctl net.ipv4.ip_forward
 
 ---
 
-## Container Runtime Setup {#container-runtime}
+## Container Runtime Setup
 
 ### Step 1: Set Version Variables
 
@@ -231,7 +233,7 @@ sudo crictl version
 
 ---
 
-## Kubernetes Installation Verification {#kubernetes-installation}
+## Kubernetes Installation Verification
 
 ### Verify Components
 
@@ -254,7 +256,7 @@ sudo systemctl enable kubelet.service
 
 ---
 
-## Joining the HA Cluster {#joining-ha-cluster}
+## Joining the HA Cluster
 
 ### Step 1: Understand the Join Command
 
@@ -328,7 +330,7 @@ sudo cat /var/lib/kubelet/config.yaml | grep server
 
 ---
 
-## Verification {#verification}
+## Verification
 
 ### On Control Plane Node
 
@@ -385,7 +387,7 @@ kubectl get pods -o wide
 
 ---
 
-## Understanding Load Balancer Benefits {#lb-benefits}
+## Understanding Load Balancer Benefits
 
 ### Worker Node Resilience
 

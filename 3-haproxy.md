@@ -7,18 +7,18 @@ This guide covers the configuration of HAProxy as a load balancer for the Kubern
 ---
 
 ## Table of Contents
-1. [Load Balancer Architecture](#lb-architecture)
-2. [Prerequisites](#lb-prerequisites)
+1. [Load Balancer Architecture](#load-balancer-architecture)
+2. [Prerequisites](#prerequisites)
 3. [HAProxy Installation](#haproxy-installation)
 4. [HAProxy Configuration](#haproxy-configuration)
-5. [Stats Page Configuration](#stats-configuration)
+5. [Stats Page Configuration](#stats-page-configuration)
 6. [Service Management](#service-management)
-7. [Verification](#lb-verification)
-8. [Troubleshooting](#lb-troubleshooting)
+7. [Verification](#verification)
+8. [Troubleshooting](#troubleshooting)
 
 ---
 
-## Load Balancer Architecture {#lb-architecture}
+## Load Balancer Architecture
 
 ### HAProxy as API Server Load Balancer
 
@@ -96,7 +96,7 @@ This guide covers the configuration of HAProxy as a load balancer for the Kubern
 
 ---
 
-## Prerequisites {#lb-prerequisites}
+## Prerequisites
 
 ### Node Information
 
@@ -118,7 +118,7 @@ This guide covers the configuration of HAProxy as a load balancer for the Kubern
 
 ---
 
-## HAProxy Installation {#haproxy-installation}
+## HAProxy Installation
 
 ### Step 1: SSH into Load Balancer
 
@@ -164,7 +164,7 @@ HAProxy version 2.4.x
 
 ---
 
-## 4. HAProxy Configuration {#haproxy-configuration}
+## HAProxy Configuration
 
 ### Step 1: Backup Original Configuration
 
@@ -272,7 +272,7 @@ EOF
 
 ---
 
-## Stats Page Configuration {#stats-configuration}
+## Stats Page Configuration
 
 ### Enable HAProxy Statistics Dashboard
 
@@ -318,7 +318,7 @@ tcp   LISTEN 0      4096    0.0.0.0:8404      0.0.0.0:*    users:(("haproxy",pid
 
 ---
 
-## Service Management {#service-management}
+## Service Management
 
 ### Restart and Enable HAProxy
 
@@ -359,7 +359,7 @@ Connection to localhost (127.0.0.1) 6443 port [tcp/*] succeeded!
 
 ---
 
-## Verification {#lb-verification}
+## Verification
 
 ### Complete Verification Checklist
 
@@ -411,7 +411,7 @@ The stats page shows:
 
 ---
 
-## Troubleshooting {#lb-troubleshooting}
+## Troubleshooting
 
 ### Common Issues and Solutions
 
