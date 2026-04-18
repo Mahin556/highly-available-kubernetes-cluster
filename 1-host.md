@@ -8,10 +8,11 @@ This guide covers the `/etc/hosts` configuration for the expanded multi-master K
 
 ## Table of Contents
 1. [Architecture Overview](#architecture-overview)
-2. [Node Inventory](#node-inventory)
-3. [Hosts Configuration Script](#hosts-configuration)
+2. [Node Inventory](#node-inventory-table)
+3. [Hosts Configuration Script](#hosts-configuration-script)
 4. [Verification](#verification)
-5. [Network Communication Flow](#network-flow)
+5. [Troubleshooting](#troubleshooting)
+6. [Idempotent Version (Prevents Duplicate Entries)](#idempotent-version-prevents-duplicate-entries)
 
 ---
 

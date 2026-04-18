@@ -1,7 +1,7 @@
 # Multi-Master Kubernetes - Certificate Management
 
 ## Table of Contents
-1. [Certificate Architecture for Multi-Master](#certificate-architecture)
+1. [Certificate Architecture for Multi-Master](#certificate-architecture-for-multi-masterr)
 2. [Prerequisites](#prerequisites)
 3. [Certificate Generation](#certificate-generation)
 4. [Certificate Distribution](#certificate-distribution)

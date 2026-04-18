@@ -7,14 +7,17 @@ This guide covers the setup and configuration of worker nodes to join the fully 
 ---
 
 ## Table of Contents
-1. [Worker Node Architecture](#worker-architecture)
+1. [Worker Node Architecture](#worker-node-architecture)
 2. [Prerequisites](#prerequisites)
 3. [Node Preparation](#node-preparation)
 4. [Container Runtime Setup](#container-runtime)
-5. [Kubernetes Installation](#kubernetes-installation)
+5. [Kubernetes Installation](#kubernetes-installation-verification)
 6. [Joining the HA Cluster](#joining-ha-cluster)
 7. [Verification](#verification)
-8. [Understanding the HA Benefits](#ha-benefits)
+8. [Understanding the HA Benefits](#understanding-the-ha-benefits-ha-benefits)
+8. [Troubleshooting](#troubleshooting)
+8. [Phase Comparison: Worker Connection](#phase-comparison-worker-connection)
+8. [Complete Cluster Status](#complete-cluster-status)
 
 ---
 

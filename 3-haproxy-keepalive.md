@@ -16,6 +16,7 @@ This guide covers the configuration of two HAProxy load balancers with Keepalive
 7. [Service Management](#service-management)
 8. [Verification and Testing](#verification-and-testing)
 9. [Failover Testing](#failover-testing)
+9. [Troubleshooting](#troubleshooting)
 
 ---
 

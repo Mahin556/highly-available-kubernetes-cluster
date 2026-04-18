@@ -9,13 +9,15 @@ This guide covers the initialization of the first control plane node and joining
 ## Table of Contents
 1. [Architecture Overview](#architecture-overview)
 2. [Node Preparation](#node-preparation)
-3. [First Control Plane Initialization](#first-control-plane)
-4. [Understanding the Configuration](#understanding-configuration)
-5. [Joining Additional Control Planes](#joining-control-planes)
+3. [First Control Plane Initialization](#first-control-plane-initialization)
+4. [Understanding the Configuration](#understanding-the-configuration)
+5. [Joining Additional Control Planes](#joining-additional-control-planes-joining-control-planes)
 6. [kubectl Configuration](#kubectl-configuration)
 7. [CNI Installation](#cni-installation)
 8. [Verification](#verification)
 9. [Worker Node Joining](#worker-node-joining)
+9. [Token Management](#token-management)
+9. [Reset Procedures](#reset-procedures)
 
 ---
 
